@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { personalInfo } from '@/data/portfolio-data';
-import { FiMail, FiPhone, FiMapPin, FiSend, FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi';
+import { FiMail, FiPhone, FiMapPin, FiSend, FiGithub, FiLinkedin } from 'react-icons/fi';
 import emailjs from '@emailjs/browser';
 
 export default function Contact() {
@@ -51,8 +51,12 @@ export default function Contact() {
         templateId,
         {
           from_name: formData.name,
+          name: formData.name,
           from_email: formData.email,
+          email: formData.email,
+          reply_to: formData.email,
           subject: formData.subject,
+          title: formData.subject,
           message: formData.message,
           to_email: personalInfo.email,
         },
@@ -61,16 +65,21 @@ export default function Contact() {
 
       setStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
-      
+
       // Reset success message after 5 seconds
       setTimeout(() => setStatus('idle'), 5000);
     } catch (error) {
       console.error('Email send error:', error);
       setStatus('error');
-      setErrorMessage('Failed to send message. Please try again or contact me directly via email.');
-      
-      // Reset error message after 5 seconds
-      setTimeout(() => setStatus('idle'), 5000);
+      const detail =
+        error && typeof error === 'object' && 'text' in error
+          ? String((error as { text: string }).text)
+          : '';
+      setErrorMessage(
+        detail
+          ? `Failed to send via EmailJS (${detail}). You can also send directly using your email app below.`
+          : 'Failed to send message. Please try again or send directly using your email app below.'
+      );
     }
   };
 
@@ -121,7 +130,7 @@ export default function Contact() {
                   Contact Information
                 </h3>
                 <p className="text-gray-600 dark:text-gray-400 mb-8">
-                  Feel free to reach out through any of these channels. I'm always open to discussing new projects, creative ideas, or opportunities.
+                  Feel free to reach out through any of these channels. I&apos;m always open to discussing new projects, creative ideas, or opportunities.
                 </p>
               </div>
 
@@ -141,9 +150,10 @@ export default function Contact() {
                   </div>
                 </motion.a>
 
-                <motion.div
+                <motion.a
+                  href={`tel:${personalInfo.phone.replace(/[^+\d]/g, '')}`}
                   whileHover={{ x: 10 }}
-                  className="flex items-center space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg"
+                  className="flex items-center space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                 >
                   <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
                     <FiPhone className="w-6 h-6 text-white" />
@@ -152,7 +162,7 @@ export default function Contact() {
                     <div className="text-sm text-gray-500 dark:text-gray-400">Phone</div>
                     <div className="font-semibold text-gray-900 dark:text-white">{personalInfo.phone}</div>
                   </div>
-                </motion.div>
+                </motion.a>
 
                 <motion.div
                   whileHover={{ x: 10 }}
@@ -268,13 +278,23 @@ export default function Contact() {
                 {/* Status Messages */}
                 {status === 'success' && (
                   <div className="p-4 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-lg">
-                    ✓ Message sent successfully! I'll get back to you soon.
+                    ✓ Message sent successfully! I&apos;ll get back to you soon.
                   </div>
                 )}
 
                 {status === 'error' && (
-                  <div className="p-4 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg">
-                    ✗ {errorMessage}
+                  <div className="p-4 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg space-y-2">
+                    <div>✗ {errorMessage}</div>
+                    <a
+                      href={`mailto:${personalInfo.email}?subject=${encodeURIComponent(
+                        formData.subject || 'Portfolio Contact'
+                      )}&body=${encodeURIComponent(
+                        `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+                      )}`}
+                      className="inline-block text-sm font-semibold underline hover:text-red-500"
+                    >
+                      Open in Mail App →
+                    </a>
                   </div>
                 )}
 

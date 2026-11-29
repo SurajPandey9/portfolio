@@ -99,7 +99,14 @@ export default function Footer() {
                   {personalInfo.email}
                 </a>
               </li>
-              <li>{personalInfo.phone}</li>
+              <li>
+                <a
+                  href={`tel:${personalInfo.phone.replace(/[^+\d]/g, '')}`}
+                  className="hover:text-cyan-500 transition-colors"
+                >
+                  {personalInfo.phone}
+                </a>
+              </li>
             </ul>
           </div>
         </div>

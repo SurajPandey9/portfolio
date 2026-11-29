@@ -62,7 +62,7 @@ export default function Skills() {
 
           {/* Skills Categories */}
           <div className="max-w-6xl mx-auto space-y-12">
-            {skills.map((category, categoryIndex) => (
+            {skills.map((category) => (
               <motion.div
                 key={category.category}
                 variants={itemVariants}
@@ -76,7 +76,7 @@ export default function Skills() {
 
                 {/* Skills Grid */}
                 <div className="grid md:grid-cols-2 gap-6">
-                  {category.items.map((skill, skillIndex) => (
+                  {category.items.map((skill) => (
                     <motion.div
                       key={skill.name}
                       variants={itemVariants}
@@ -115,23 +115,23 @@ export default function Skills() {
           {/* Additional Skills Highlights */}
           <motion.div
             variants={itemVariants}
-            className="mt-16 grid md:grid-cols-4 gap-6"
+            className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6"
           >
-            <div className="bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl p-6 text-white text-center">
-              <div className="text-4xl font-bold mb-2"></div>
-              <div className="text-sm opacity-90"></div>
+            <div className="bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl p-6 text-white text-center shadow-lg">
+              <div className="text-4xl font-bold mb-2">6</div>
+              <div className="text-sm opacity-90">PeopleSoft & ERP Skills</div>
             </div>
-            <div className="bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl p-6 text-white text-center">
-              <div className="text-4xl font-bold mb-2"></div>
-              <div className="text-sm opacity-90"></div>
+            <div className="bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl p-6 text-white text-center shadow-lg">
+              <div className="text-4xl font-bold mb-2">6</div>
+              <div className="text-sm opacity-90">Languages & Dev</div>
             </div>
-            <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-xl p-6 text-white text-center">
-              <div className="text-4xl font-bold mb-2"></div>
-              <div className="text-sm opacity-90"></div>
+            <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-xl p-6 text-white text-center shadow-lg">
+              <div className="text-4xl font-bold mb-2">6</div>
+              <div className="text-sm opacity-90">Databases & Tools</div>
             </div>
-            <div className="bg-gradient-to-br from-green-500 to-teal-500 rounded-xl p-6 text-white text-center">
-              <div className="text-4xl font-bold mb-2"></div>
-              <div className="text-sm opacity-90"></div>
+            <div className="bg-gradient-to-br from-green-500 to-teal-500 rounded-xl p-6 text-white text-center shadow-lg">
+              <div className="text-4xl font-bold mb-2">4</div>
+              <div className="text-sm opacity-90">AI & ML Capabilities</div>
             </div>
           </motion.div>
         </motion.div>

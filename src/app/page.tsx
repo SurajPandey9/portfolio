@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Hero3D from '@/components/Hero3D';
 import Navigation from '@/components/Navigation';
@@ -8,13 +8,11 @@ import Skills from '@/components/Skills';
 import Experience from '@/components/Experience';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import ThemeToggle from '@/components/ThemeToggle';
 
 export default function Home() {
   return (
     <main className="min-h-screen">
       <Navigation />
-      <ThemeToggle />
       <Hero3D />
       <About />
       <Projects />

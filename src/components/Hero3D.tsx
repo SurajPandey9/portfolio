@@ -35,16 +35,19 @@ function AnimatedSphere() {
   );
 }
 
+// Precompute particle positions outside render for React purity
+const PARTICLES_COUNT = 1000;
+const PARTICLE_POSITIONS = (() => {
+  const positions = new Float32Array(PARTICLES_COUNT * 3);
+  for (let i = 0; i < PARTICLES_COUNT * 3; i++) {
+    positions[i] = (Math.random() - 0.5) * 10;
+  }
+  return positions;
+})();
+
 // Particle Field Component
 function ParticleField() {
   const particlesRef = useRef<THREE.Points>(null);
-
-  const particlesCount = 1000;
-  const positions = new Float32Array(particlesCount * 3);
-
-  for (let i = 0; i < particlesCount * 3; i++) {
-    positions[i] = (Math.random() - 0.5) * 10;
-  }
 
   useFrame((state) => {
     if (particlesRef.current) {
@@ -57,7 +60,7 @@ function ParticleField() {
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
-          args={[positions, 3]}
+          args={[PARTICLE_POSITIONS, 3]}
         />
       </bufferGeometry>
       <pointsMaterial size={0.02} color="#00FFFF" transparent opacity={0.6} />

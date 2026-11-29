@@ -69,13 +69,13 @@ export default function About() {
 
                 {/* Floating Stats */}
                 <motion.div
-                  className="absolute -bottom-6 -right-6 bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 border-2 border-cyan-500"
+                  className="hidden sm:block absolute -bottom-6 -right-6 bg-white dark:bg-gray-800 rounded-xl shadow-xl p-5 border-2 border-cyan-500"
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: 'spring', stiffness: 300 }}
                 >
                   <div className="text-center">
-                    <div className="text-3xl font-bold gradient-text"></div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400"></div>
+                    <div className="text-2xl font-bold gradient-text">PeopleSoft ERP</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">PeopleCode • AE • Fluid</div>
                   </div>
                 </motion.div>
               </div>
@@ -109,7 +109,12 @@ export default function About() {
                 </div>
                 <div className="flex items-center space-x-3 text-gray-700 dark:text-gray-300">
                   <FiPhone className="w-5 h-5 text-cyan-500" />
-                  <span>{personalInfo.phone}</span>
+                  <a
+                    href={`tel:${personalInfo.phone.replace(/[^+\d]/g, '')}`}
+                    className="hover:text-cyan-500 transition-colors"
+                  >
+                    {personalInfo.phone}
+                  </a>
                 </div>
               </div>
 
@@ -128,16 +133,16 @@ export default function About() {
               {/* Quick Stats */}
               <div className="grid grid-cols-3 gap-4 pt-6">
                 <div className="text-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                  <div className="text-2xl font-bold gradient-text"></div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400"></div>
+                  <div className="text-2xl font-bold gradient-text">3+</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">ERP Institutions</div>
                 </div>
                 <div className="text-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                  <div className="text-2xl font-bold gradient-text"></div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400"></div>
+                  <div className="text-2xl font-bold gradient-text">20+</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Tech & AI Skills</div>
                 </div>
                 <div className="text-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                  <div className="text-2xl font-bold gradient-text"></div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400"></div>
+                  <div className="text-2xl font-bold gradient-text">7.8</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">B.Tech CGPA</div>
                 </div>
               </div>
             </motion.div>

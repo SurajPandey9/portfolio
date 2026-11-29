@@ -1,35 +1,39 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { FiSun, FiMoon } from 'react-icons/fi';
 
-export default function ThemeToggle() {
-  const [mounted, setMounted] = useState(false);
-  const { theme, setTheme } = useTheme();
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+export default function ThemeToggle() {
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const { resolvedTheme, setTheme } = useTheme();
 
   if (!mounted) {
     return (
-      <div className="w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-800 animate-pulse" />
+      <div className="w-10 h-10 rounded-lg bg-gray-200/20 animate-pulse" />
     );
   }
 
+  const isDark = resolvedTheme === 'dark';
+
   return (
     <button
-      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      className="fixed top-6 right-6 z-50 w-12 h-12 rounded-full bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group border-2 border-gray-200 dark:border-gray-700"
-      aria-label="Toggle theme"
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      className="w-10 h-10 rounded-lg bg-gray-100/90 dark:bg-gray-800/90 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300 flex items-center justify-center group border border-gray-200 dark:border-gray-700 cursor-pointer"
+      aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+      title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
     >
-      {theme === 'dark' ? (
-        <FiSun className="w-5 h-5 text-yellow-500 group-hover:rotate-90 transition-transform duration-300" />
+      {isDark ? (
+        <FiSun className="w-5 h-5 text-yellow-400 group-hover:rotate-90 transition-transform duration-300" />
       ) : (
         <FiMoon className="w-5 h-5 text-blue-600 group-hover:-rotate-12 transition-transform duration-300" />
       )}
     </button>
   );
 }
-

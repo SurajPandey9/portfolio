@@ -18,43 +18,36 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Suraj Pandey | Full Stack Developer & AI Engineer",
-  description: "Professional portfolio of Suraj Pandey - Full Stack Developer specializing in Django with AI implementation in Real Time Web Applications.",
+  title: "Suraj Kumar Pandey | PeopleSoft Technical Developer",
+  description:
+    "Portfolio of Suraj Kumar Pandey — PeopleSoft Technical Developer specializing in PeopleCode, Application Engine, Fluid Pages, SQL Optimization, Python, and AI.",
   keywords: [
-    "Full Stack Developer",
-    "Python  Developer",
+    "PeopleSoft Technical Developer",
+    "PeopleCode",
+    "Application Engine",
+    "Fluid Pages",
+    "SQL Query Optimization",
+    "Python Developer",
     "Django",
-    "Web Development",
-    "Linux",
-    "Node.js",
-    "Web Developer",
     "Portfolio",
-    "Suraj Pandey"
+    "Suraj Kumar Pandey",
   ],
-  authors: [{ name: "Suraj Pandey" }],
-  creator: "Suraj Pandey",
+  authors: [{ name: "Suraj Kumar Pandey" }],
+  creator: "Suraj Kumar Pandey",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://alexmorgan.dev",
-    title: "Suraj Pandey| Full Stack Developer & Python Developer",
-    description: "Professional portfolio showcasing innovative web development projects.",
-    siteName: "Suraj Pandey Portfolio",
-    images: [
-      {
-        url: "https://alexmorgan.dev/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Suraj Pandey Portfolio",
-      },
-    ],
+    url: "https://portfolio-xi-lake-58.vercel.app/",
+    title: "Suraj Kumar Pandey | PeopleSoft Technical Developer",
+    description:
+      "Portfolio showcasing PeopleSoft ERP development, Application Engine, Fluid Pages, SQL optimization, and Python/AI projects.",
+    siteName: "Suraj Kumar Pandey Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Suraj Pandey | Full Stack Developer",
-    description: "Professional portfolio showcasing innovative web development projects.",
-    creator: "@surajpandey",
-    images: ["https://alexmorgan.dev/twitter-image.jpg"],
+    title: "Suraj Kumar Pandey | PeopleSoft Technical Developer",
+    description:
+      "Portfolio showcasing PeopleSoft ERP development, Application Engine, Fluid Pages, SQL optimization, and Python/AI projects.",
   },
   robots: {
     index: true,

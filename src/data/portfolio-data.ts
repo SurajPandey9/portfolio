@@ -1,236 +1,326 @@
 /**
- * PORTFOLIO DATA - PLACEHOLDER CONTENT
- * 
- * This file contains all the placeholder data for the portfolio website.
- * Replace all content here with your actual information.
- * See CONTENT_GUIDE.md for detailed instructions on updating this data.
+ * PORTFOLIO DATA
+ * Updated from Suraj Kumar Pandey's latest PeopleSoft Technical Developer resume.
  */
 
+export interface SkillItem {
+  name: string;
+  level: number;
+  icon: string;
+}
+
+export interface SkillCategory {
+  category: string;
+  items: SkillItem[];
+}
+
+export interface ProjectItem {
+  id: number;
+  title: string;
+  description: string;
+  longDescription: string;
+  image?: string;
+  technologies: string[];
+  category: string;
+  featured: boolean;
+  demoUrl?: string;
+  githubUrl?: string;
+  year: string;
+  color: string;
+}
+
+export interface ExperienceItem {
+  id: number;
+  company: string;
+  logo?: string;
+  position: string;
+  location: string;
+  type: string;
+  startDate: string;
+  endDate: string | null;
+  current: boolean;
+  description: string;
+  responsibilities: string[];
+  technologies: string[];
+  achievements?: string[];
+}
+
+export interface EducationItem {
+  id: number;
+  institution: string;
+  degree: string;
+  field: string;
+  location: string;
+  startDate: string;
+  endDate: string;
+  score: string;
+  description: string;
+  achievements: string[];
+}
+
 export const personalInfo = {
-  name: "Suraj Pandey",
-  title: "AI-Driven Software Engineer",
-  tagline: "Code. Create. Automate. Innovate.",
+  name: "Suraj Kumar Pandey",
+  title: "PeopleSoft Technical Developer | Python & AI",
+  tagline:
+    "Customizing PeopleSoft ERP, Application Engine & Fluid Pages while building scalable software.",
   email: "suraj.pandey01237@gmail.com",
-  phone: "+918601633813",
-  location: "Uttar Pradesh ,India",
+  phone: "+91-8601633813",
+  location: "Lucknow, Uttar Pradesh, India",
   avatar: "/images/p1.jpg",
-  
+
   bio: {
-  "short": "Python developer focused on building reliable backend systems and scalable applications using Django and modern tooling.",
-  
-  "long": "I'm a backend-focused developer with hands-on experience in Python, Django, and building scalable web applications. I work confidently with Git, Docker, Redis, and Linux environments, and I have foundational knowledge of AI and machine learning. I enjoy creating clean, maintainable backend architectures and integrating efficient workflows that make applications fast and dependable. When I'm not coding, I explore new tools, improve my development workflow, and learn more about scalable systems and applied machine learning."
-},
-  
-  resume: "/resume/Suraj_Pandey_resume.pdf", // Place your resume in public/resume/
-  
+    short:
+      "PeopleSoft Technical Developer at SRDT Pvt. Ltd. supporting ERP applications for SRMU, SRMCEM, and TIET, with experience in Python, Django, and applied AI.",
+    long:
+      "Software Engineer with experience in PeopleSoft ERP technical support and development at SRDT Pvt. Ltd., supporting ERP applications for educational institutions including SRMU, SRMCEM, and Thapar Institute of Engineering & Technology (TIET). Experienced in customizing delivered PeopleSoft functionality to meet user requirements, developing Application Engine (AE) processes and Fluid Pages, writing PeopleCode, and optimizing SQL queries, alongside a strong foundation in Python, Django, and applied AI.",
+  },
+
+  resume: "/resume/Suraj_Pandey_resume.pdf",
+
   social: {
     github: "https://github.com/SurajPandey9",
     linkedin: "https://www.linkedin.com/in/suraj-pandey-80683023b/",
-    portfolio: "https://localhost:8000",
-
-  }
+    portfolio: "https://portfolio-xi-lake-58.vercel.app/",
+  },
 };
 
-export const skills = [
+export const skills: SkillCategory[] = [
   {
-    category: "Frontend",
+    category: "PeopleSoft & ERP",
     items: [
-      { name: "React", level: 95, icon: "⚛️" },
-      { name: "Tailwind CSS", level: 92, icon: "🎨" },
-    ]
+      { name: "PeopleCode", level: 90, icon: "🧩" },
+      { name: "Application Engine (AE)", level: 88, icon: "⚙️" },
+      { name: "Fluid Pages", level: 86, icon: "📱" },
+      { name: "Delivered Logic Customization", level: 88, icon: "🔧" },
+      { name: "ERP Technical Support", level: 90, icon: "🏢" },
+      { name: "SQL & Query Optimization", level: 87, icon: "🗄️" },
+    ],
   },
   {
-    category: "Backend",
+    category: "Development & Core Languages",
     items: [
-      { name: "Django", level: 87, icon: "🟢" },
-      { name: "Python", level: 82, icon: "🐍" },
-      { name: "PostgreSQL", level: 60, icon: "🐘" },
-      { name: "Redis", level: 75, icon: "🍃" },
-      { name: "REST APIs", level: 80, icon: "🔌" },
-    ]
+      { name: "SQL", level: 88, icon: "🗄️" },
+      { name: "Python", level: 88, icon: "🐍" },
+      { name: "Django", level: 85, icon: "🟢" },
+      { name: "JavaScript", level: 76, icon: "⚡" },
+      { name: "HTML5 & CSS3", level: 85, icon: "🌐" },
+      { name: "Debugging & Requirement Analysis", level: 88, icon: "🔍" },
+    ],
   },
   {
-    category: "Tools & Others",
+    category: "Databases, Tools & Platforms",
     items: [
-      { name: "Git", level: 93, icon: "📦" },
-      { name: "Docker", level: 75, icon: "🐳" },
-     // { name: "AWS", level: 70, icon: "☁️" },
-      { name: "Figma", level: 85, icon: "🎯" },
-      { name: "CI/CD", level: 77, icon: "🔄" },
-    ]
-  }
+      { name: "PostgreSQL", level: 82, icon: "🐘" },
+      { name: "SQLite", level: 85, icon: "📦" },
+      { name: "Git / GitHub", level: 88, icon: "📦" },
+      { name: "Docker", level: 78, icon: "🐳" },
+      { name: "Linux", level: 84, icon: "🐧" },
+      { name: "Application Enhancement", level: 86, icon: "🚀" },
+    ],
+  },
+  {
+    category: "AI & Machine Learning",
+    items: [
+      { name: "PyTorch & Scikit-Learn", level: 80, icon: "🔥" },
+      { name: "NumPy & Librosa", level: 82, icon: "🔢" },
+      { name: "Data Preprocessing", level: 86, icon: "🧹" },
+      { name: "Anomaly Detection", level: 82, icon: "🎯" },
+    ],
+  },
 ];
 
-export const projects = [
+export const projects: ProjectItem[] = [
   {
     id: 1,
-    title: "Personal Finance Tracker",
-    description: "An AI powered tracker web app which manage your daily expences",
-    longDescription: "The AI-Powered Personal Finance Tracker is a smart, full-stack financial management system designed to help users efficiently track their expenses, income, and long-term financial goals. Built using Python, Django, PostgreSQL, Redis, and integrated with AI-powered classification, the platform automates budgeting workflows and provides personalized financial insights.",
-    image: "/images/projects/p2.png",
-    technologies: ["React", "OpenAI API", "Django","Redis", "Tailwind CSS"],
-    category: "Web Developement",
+    title: "Campus ERP Fluid Pages & Logic Customization",
+    description:
+      "Customized delivered PeopleSoft functionality and built user-facing Fluid Pages for SRMU, SRMCEM, and TIET.",
+    longDescription:
+      "Delivered PeopleSoft ERP enhancements at SRDT Pvt. Ltd. for educational institutions including SRMU, SRMCEM, and Thapar Institute of Engineering & Technology (TIET). Created and modified Fluid Pages to improve user-facing workflows, customized delivered PeopleSoft logic, and wrote/debugged PeopleCode to meet institution-specific business requirements.",
+    technologies: [
+      "PeopleSoft",
+      "PeopleCode",
+      "Fluid Pages",
+      "Delivered Customization",
+      "SQL",
+    ],
+    category: "PeopleSoft ERP",
     featured: true,
-    demoUrl: "https://personal-finance-tracker-bnm1.onrender.com",
-    githubUrl: "https://github.com/SurajPandey9/financial-tracker",
-    year: "2025",
-    color: "#00FFFF"
+    year: "2026",
+    color: "#00FFFF",
   },
- /* {
+  {
     id: 2,
-    title: "Task Manager",
-    description: "A smart task management application with AI-driven prioritization, natural language processing, and predictive analytics.",
-    longDescription: "Built an intelligent task management system that uses machine learning to help users prioritize their work. The app learns from user behavior and suggests optimal task scheduling.",
-    image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&h=600&fit=crop",
-    technologies: ["Next.js", "PostgreSQL", "Django Rest API", "TailwindCSS"],
-    category: "Full Stack",
+    title: "Application Engine Batch Processes & SQL Tuning",
+    description:
+      "Developed Application Engine (AE) processes and optimized SQL queries for high-efficiency ERP operations.",
+    longDescription:
+      "Built and enhanced PeopleSoft Application Engine (AE) batch processes supporting core institutional ERP operations across SRMU, SRMCEM, and TIET. Analyzed complex SQL queries, resolved performance bottlenecks, and troubleshot production ERP issues to keep campus operations reliable.",
+    technologies: [
+      "PeopleSoft",
+      "Application Engine (AE)",
+      "PeopleCode",
+      "SQL Query Optimization",
+      "ERP Support",
+    ],
+    category: "PeopleSoft ERP",
     featured: true,
-    //demoUrl: "https://demo-task-manager.example.com",
-    githubUrl: "https://github.com/SurajPandey9/Todo-app",
-    year: "2025",
-    color: "#FF6B6B"
-  },*/
-  /*{
+    year: "2026",
+    color: "#38BDF8",
+  },
+  {
     id: 3,
-    title: "Underwater Domain Awareness AI Tool",
-    description: "A collaborative workspace with real-time sound activity detection and classification.",
-    longDescription: "Created a comprehensive collaboration platform that combines document editing, video calls, and project management in one seamless interface. Built with scalability in mind to handle thousands of concurrent users.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop",
-    technologies: ["PyTorch", "CRNN", "Scikit Learn", "Numpy", "Librosa"],
-    category: "AIML",
-    featured: true,/*
-    demoUrl: "https://demo-collab-platform.example.com",
-    githubUrl: "https://github.com/alexmorgan/collab-platform",
+    title: "Underwater Domain Awareness",
+    description:
+      "AI model to detect anomalies in audio files and classify them into distinct categories.",
+    longDescription:
+      "Internship project focused on building an end-to-end audio anomaly detection and classification system. Implemented data preprocessing, automated data pipelines, audio feature extraction with Librosa, and deep learning model training with PyTorch and Scikit-Learn.",
+    technologies: [
+      "Python",
+      "PyTorch",
+      "Scikit-Learn",
+      "Librosa",
+      "NumPy",
+      "Data Preprocessing",
+    ],
+    category: "AI & ML",
+    featured: false,
     year: "2025",
-    color: "#4ECDC4"
+    color: "#00FFFF",
   },
   {
     id: 4,
-    title: "TODO Application",
-    description: "A dynamic dashboard for visualizing complex datasets with 3D charts, real-time updates, and customizable widgets.",
-    longDescription: "Designed and developed an advanced data visualization platform that transforms complex data into intuitive 3D visualizations. Features include real-time data streaming, custom chart builders, and export capabilities.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
-    technologies: ["React", "D3.js", "Three.js", "Python", "FastAPI"],
-    category: "Data Visualization",
-    featured: false,
-    demoUrl: "https://demo-data-viz.example.com",
-    githubUrl: "https://github.com/alexmorgan/data-viz-dashboard",
-    year: "2025",
-    color: "#95E1D3"
-  }*/
-  
-];
-
-export const experience = [
-  {
-    id: 1,
-    company: "Nitrodynamics Aerospace & Defence Pvt. Ltd.",
-    logo: "\images\companies\Asset 1.png",
-    position: "Software Engineer Intern",
-    location: "IIT Kanpur, UP",
-    type: "Internship",
-    startDate: "2025-04",
-    endDate: null, // null means current position
-    current: true,
-    description: "Leading development of immersive web experiences and scalable full-stack applications and also learning to implement Machine Learning Algorithm in Real Time problem solving.",
-    responsibilities: [
-      "Built and optimized backend APIs using Python and Django.",
-
-"Worked with PostgreSQL, Redis, and Docker to develop scalable systems."
-,
-"Integrated AI/ML models into real-world applications.",
-
-"Improved UI components and contributed to full-stack features.",
-
-"Managed deployments and debugging in Linux environments."
-,
-"Collaborated with engineers, reviewed code, and followed Agile workflows."
-
+    title: "Personal Finance Tracker",
+    description:
+      "Web application to track daily expenditures and income with real-time report generation using Django and FastAPI.",
+    longDescription:
+      "Full-stack personal finance web application built to track daily expenditures and income with real-time report generation using Django and FastAPI. Integrated SMTP for automated email services and leveraged Redis caching to eliminate slow response times.",
+    image: "/images/projects/p2.png",
+    technologies: [
+      "Python",
+      "Django",
+      "FastAPI",
+      "Redis",
+      "SMTP",
+      "PostgreSQL",
+      "Tailwind CSS",
     ],
-    technologies: ["React", "Node.js", "PostgreSQL", "Docker","Linux","Classification Model"],
-    achievements: [
-      "Promoted to Trainee Developer within 6 months",
-     // "Received 'Innovation Award' for 3D configurator project"
-    ]
+    category: "Full Stack",
+    featured: false,
+    demoUrl: "https://personal-finance-tracker-bnm1.onrender.com",
+    githubUrl: "https://github.com/SurajPandey9/financial-tracker",
+    year: "2025",
+    color: "#0099FF",
   },
-
 ];
 
-/*export const testimonials = [
+export const experience: ExperienceItem[] = [
   {
     id: 1,
-    name: "Sarah Johnson",
-    position: "CTO at TechVision Studios",
-    company: "TechVision Studios",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
-    text: "Alex is an exceptional developer who consistently delivers high-quality work. Their expertise in 3D web development has been invaluable to our team.",
-    rating: 5
+    company: "SRDT Pvt. Ltd.",
+    position: "Software Engineer Trainee – PeopleSoft Technical Developer",
+    location: "Lucknow, Uttar Pradesh",
+    type: "Full-time",
+    startDate: "2026-02",
+    endDate: null,
+    current: true,
+    description:
+      "Providing PeopleSoft ERP technical support and development for educational institutions including SRMU, SRMCEM, and Thapar Institute of Engineering & Technology (TIET).",
+    responsibilities: [
+      "Provide technical support and development for PeopleSoft ERP applications used by SRMU, SRMCEM, and Thapar Institute of Engineering & Technology (TIET).",
+      "Customize delivered PeopleSoft logic and functionality to meet institution-specific user and business requirements.",
+      "Develop and enhance Application Engine (AE) processes to support ERP business operations.",
+      "Create and modify Fluid Pages to improve user-facing ERP functionality.",
+      "Write, debug, and maintain PeopleCode to implement application business logic.",
+      "Analyze and optimize SQL queries to improve database efficiency and application performance.",
+      "Troubleshoot technical issues and support resolution of ERP application problems.",
+    ],
+    technologies: [
+      "PeopleSoft",
+      "PeopleCode",
+      "Application Engine (AE)",
+      "Fluid Pages",
+      "SQL",
+      "ERP Support",
+    ],
   },
   {
     id: 2,
-    name: "Michael Chen",
-    position: "Product Manager",
-    company: "Digital Innovations Inc.",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-    text: "Working with Alex was a pleasure. They have a great eye for detail and always go above and beyond to ensure project success.",
-    rating: 5
+    company: "Nitrodynamics Aerospace and Defense Pvt. Ltd.",
+    logo: "/images/companies/Asset 1.png",
+    position: "Software Engineering Trainee",
+    location: "IIT Kanpur, Uttar Pradesh",
+    type: "Trainee",
+    startDate: "2025-11",
+    endDate: "2025-12",
+    current: false,
+    description:
+      "Transitioned from intern to Software Engineering Trainee, contributing to backend pipelines, model workflows, and clean-code engineering practices.",
+    responsibilities: [
+      "Built and optimized Python services and data processing workflows.",
+      "Worked with Docker, PostgreSQL, and Linux environments to support reliable deployments.",
+      "Integrated ML classification and anomaly detection workflows into internal tools.",
+    ],
+    technologies: ["Python", "Django", "PyTorch", "Docker", "PostgreSQL", "Linux"],
+    achievements: ["Promoted from Software Engineering Intern to Trainee"],
   },
   {
     id: 3,
-    name: "Emily Rodriguez",
-    position: "Lead Designer",
-    company: "Creative Agency",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop",
-    text: "Alex's ability to bring designs to life with smooth animations and 3D elements is truly impressive. A fantastic collaborator!",
-    rating: 5
-  }
+    company: "Nitrodynamics Aerospace and Defense Pvt. Ltd.",
+    logo: "/images/companies/Asset 1.png",
+    position: "Software Engineering Intern",
+    location: "IIT Kanpur, Uttar Pradesh",
+    type: "Internship",
+    startDate: "2025-04",
+    endDate: "2025-10",
+    current: false,
+    description:
+      "Prepared training datasets, addressed data imbalance challenges, and contributed to model fine-tuning in an agile team.",
+    responsibilities: [
+      "Prepared and collected training datasets for data preprocessing and model development.",
+      "Collaborated with a team of five developers to address data imbalance challenges.",
+      "Contributed to model fine-tuning, increasing model coverage from 65% to 80%.",
+      "Participated in daily stand-ups and code reviews, following clean-code practices.",
+    ],
+    technologies: [
+      "Python",
+      "PyTorch",
+      "Scikit-Learn",
+      "Librosa",
+      "NumPy",
+      "Git",
+    ],
+    achievements: [
+      "Increased model coverage from 65% to 80% through fine-tuning and data balancing",
+    ],
+  },
 ];
 
-export const certifications = [
+export const education: EducationItem[] = [
   {
     id: 1,
-    name: "AWS Certified Solutions Architect",
-    issuer: "Amazon Web Services",
-    date: "2023-06",
-    credentialId: "AWS-CSA-2023-123456",
-    url: "https://aws.amazon.com/certification/"
+    institution: "Kanpur Institute of Technology",
+    degree: "B.Tech – Computer Science & Engineering",
+    field: "Computer Science & Engineering",
+    location: "Kanpur Nagar, UP",
+    startDate: "2022-08",
+    endDate: "2025-07",
+    score: "CGPA: 7.8",
+    description:
+      "Focused on software engineering, database systems, and applied artificial intelligence and machine learning.",
+    achievements: ["First Division with Distinction"],
   },
   {
     id: 2,
-    name: "Meta Front-End Developer Professional Certificate",
-    issuer: "Meta (Coursera)",
-    date: "2022-11",
-    credentialId: "META-FE-2022-789012",
-    url: "https://www.coursera.org/professional-certificates/meta-front-end-developer"
-  }
-];*/
-
-export const education = [
-  {
-    id: 1,
-    institution: "Kanpur Institute of Technology,Kanpur",
-    degree: "Bachelor of Technology",
+    institution: "Government Polytechnic Rajgarh",
+    degree: "Diploma – Computer Science & Engineering",
     field: "Computer Science & Engineering",
-    startDate: "2022-09",
-    endDate: "2025-07",
-    gpa: "7.8/10.0",
-    description: "Focused on more deep knowledge of new tecchnology like Artificial Machine Learniing and AI Model Developement.",
-    achievements: [
-      "First Division With Destiniction",
-    ]
+    location: "Mirzapur, UP",
+    startDate: "2019-08",
+    endDate: "2022-06",
+    score: "Percentage: 76%",
+    description:
+      "Built a strong foundation in programming, algorithms, and web development.",
+    achievements: ["First Division with Distinction"],
   },
-  {
-    Id : 2,
-    institution: "Govt. Polytechnic Rajgarh Mirzapur",
-    degree: "Diploma",
-    field: "Computer Science & Engineering",
-    startDate: "2019-09",
-    endDate: "2022-07",
-    percentage: "76%",
-    description: "Focused on software engineering, algorithms, and Web Deevelopement By using Django and Rest API.",
-    achievements: [
-      "First Division With Destiniction",
-    ]
-  }
 ];
-

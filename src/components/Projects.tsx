@@ -1,11 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { projects } from '@/data/portfolio-data';
+import { projects, ProjectItem } from '@/data/portfolio-data';
 import Image from 'next/image';
-import { FiGithub, FiExternalLink, FiX } from 'react-icons/fi';
+import { FiGithub, FiExternalLink, FiX, FiCpu } from 'react-icons/fi';
 
 export default function Projects() {
   const [ref, inView] = useInView({
@@ -13,13 +13,22 @@ export default function Projects() {
     threshold: 0.1,
   });
 
-  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [filter, setFilter] = useState('All');
 
-  const categories = ['All', ...Array.from(new Set(projects.map(p => p.category)))];
-  const filteredProjects = filter === 'All' 
-    ? projects 
-    : projects.filter(p => p.category === filter);
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
+  const filteredProjects =
+    filter === 'All' ? projects : projects.filter((p) => p.category === filter);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -56,7 +65,7 @@ export default function Projects() {
             </h2>
             <div className="w-20 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto rounded-full mb-8"></div>
             <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Explore my latest work showcasing innovative solutions and creative implementations
+              Explore my latest work showcasing scalable backend systems and applied AI implementations
             </p>
           </motion.div>
 
@@ -66,7 +75,7 @@ export default function Projects() {
               <button
                 key={category}
                 onClick={() => setFilter(category)}
-                className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 ${
+                className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 cursor-pointer ${
                   filter === category
                     ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-lg'
                     : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600'
@@ -80,7 +89,7 @@ export default function Projects() {
           {/* Projects Grid */}
           <motion.div
             variants={containerVariants}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto"
           >
             <AnimatePresence>
               {filteredProjects.map((project) => (
@@ -91,46 +100,57 @@ export default function Projects() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  whileHover={{ y: -10 }}
-                  className="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group"
+                  whileHover={{ y: -8 }}
+                  className="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group flex flex-col"
                   onClick={() => setSelectedProject(project)}
                 >
-                  {/* Project Image */}
-                  <div className="relative h-48 overflow-hidden">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
+                  {/* Project Image or Visual Header */}
+                  <div className="relative h-52 overflow-hidden">
+                    {project.image ? (
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-gray-900 via-cyan-950 to-blue-950 flex flex-col items-center justify-center p-6 text-center group-hover:scale-105 transition-transform duration-500">
+                        <div className="w-16 h-16 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center mb-3">
+                          <FiCpu className="w-8 h-8 text-cyan-400" />
+                        </div>
+                        <span className="text-xs uppercase tracking-widest text-cyan-300 font-semibold">
+                          {project.category}
+                        </span>
+                      </div>
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    
+
                     {/* Featured Badge */}
                     {project.featured && (
-                      <div className="absolute top-4 right-4 bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                      <div className="absolute top-4 right-4 bg-cyan-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow">
                         Featured
                       </div>
                     )}
                   </div>
 
                   {/* Project Info */}
-                  <div className="p-6">
+                  <div className="p-6 flex-1 flex flex-col">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm text-cyan-500 font-semibold">{project.category}</span>
                       <span className="text-sm text-gray-500 dark:text-gray-400">{project.year}</span>
                     </div>
-                    
+
                     <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-cyan-500 transition-colors">
                       {project.title}
                     </h3>
-                    
-                    <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+
+                    <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 flex-1">
                       {project.description}
                     </p>
 
                     {/* Technologies */}
                     <div className="flex flex-wrap gap-2 mb-4">
-                      {project.technologies.slice(0, 3).map((tech) => (
+                      {project.technologies.slice(0, 4).map((tech) => (
                         <span
                           key={tech}
                           className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full text-xs font-medium"
@@ -138,35 +158,42 @@ export default function Projects() {
                           {tech}
                         </span>
                       ))}
-                      {project.technologies.length > 3 && (
+                      {project.technologies.length > 4 && (
                         <span className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full text-xs font-medium">
-                          +{project.technologies.length - 3}
+                          +{project.technologies.length - 4}
                         </span>
                       )}
                     </div>
 
                     {/* Links */}
-                    <div className="flex items-center space-x-4">
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="flex items-center space-x-1 text-gray-600 dark:text-gray-400 hover:text-cyan-500 transition-colors"
-                      >
-                        <FiGithub className="w-5 h-5" />
-                        <span className="text-sm">Code</span>
-                      </a>
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="flex items-center space-x-1 text-gray-600 dark:text-gray-400 hover:text-cyan-500 transition-colors"
-                      >
-                        <FiExternalLink className="w-5 h-5" />
-                        <span className="text-sm">Demo</span>
-                      </a>
+                    <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
+                      <div className="flex items-center space-x-4">
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="flex items-center space-x-1 text-gray-600 dark:text-gray-400 hover:text-cyan-500 transition-colors"
+                          >
+                            <FiGithub className="w-5 h-5" />
+                            <span className="text-sm">Code</span>
+                          </a>
+                        )}
+                        {project.demoUrl && (
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="flex items-center space-x-1 text-gray-600 dark:text-gray-400 hover:text-cyan-500 transition-colors"
+                          >
+                            <FiExternalLink className="w-5 h-5" />
+                            <span className="text-sm">Demo</span>
+                          </a>
+                        )}
+                      </div>
+                      <span className="text-xs text-cyan-500 font-medium">View Details →</span>
                     </div>
                   </div>
                 </motion.div>
@@ -190,34 +217,46 @@ export default function Projects() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white dark:bg-gray-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+              className="relative bg-white dark:bg-gray-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                aria-label="Close modal"
+                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 dark:bg-gray-800/90 text-gray-800 dark:text-gray-200 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors shadow-md cursor-pointer"
               >
                 <FiX className="w-6 h-6" />
               </button>
 
               {/* Modal Content */}
-              <div className="relative h-64 md:h-96">
-                <Image
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  fill
-                  className="object-cover rounded-t-2xl"
-                />
-              </div>
+              {selectedProject.image ? (
+                <div className="relative h-64 md:h-96">
+                  <Image
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    fill
+                    className="object-cover rounded-t-2xl"
+                  />
+                </div>
+              ) : (
+                <div className="h-48 md:h-64 bg-gradient-to-br from-gray-900 via-cyan-950 to-blue-950 flex flex-col items-center justify-center rounded-t-2xl">
+                  <div className="w-20 h-20 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center mb-3">
+                    <FiCpu className="w-10 h-10 text-cyan-400" />
+                  </div>
+                  <span className="text-sm uppercase tracking-widest text-cyan-300 font-semibold">
+                    {selectedProject.category}
+                  </span>
+                </div>
+              )}
 
-              <div className="p-8">
+              <div className="p-6 md:p-8">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-cyan-500 font-semibold">{selectedProject.category}</span>
                   <span className="text-gray-500 dark:text-gray-400">{selectedProject.year}</span>
                 </div>
 
-                <h3 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
+                <h3 className="text-2xl md:text-3xl font-bold mb-4 text-gray-900 dark:text-white">
                   {selectedProject.title}
                 </h3>
 
@@ -227,12 +266,14 @@ export default function Projects() {
 
                 {/* Technologies */}
                 <div className="mb-6">
-                  <h4 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Technologies Used</h4>
+                  <h4 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">
+                    Technologies Used
+                  </h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-medium"
+                        className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-medium text-sm"
                       >
                         {tech}
                       </span>
@@ -241,26 +282,32 @@ export default function Projects() {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <a
-                    href={selectedProject.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center space-x-2 px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300"
-                  >
-                    <FiExternalLink className="w-5 h-5" />
-                    <span>View Live Demo</span>
-                  </a>
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center space-x-2 px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg font-semibold hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300"
-                  >
-                    <FiGithub className="w-5 h-5" />
-                    <span>View Source Code</span>
-                  </a>
-                </div>
+                {(selectedProject.demoUrl || selectedProject.githubUrl) && (
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    {selectedProject.demoUrl && (
+                      <a
+                        href={selectedProject.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 flex items-center justify-center space-x-2 px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300"
+                      >
+                        <FiExternalLink className="w-5 h-5" />
+                        <span>Live Demo</span>
+                      </a>
+                    )}
+                    {selectedProject.githubUrl && (
+                      <a
+                        href={selectedProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 flex items-center justify-center space-x-2 px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg font-semibold hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                      >
+                        <FiGithub className="w-5 h-5" />
+                        <span>View Source</span>
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </motion.div>
           </motion.div>
@@ -269,4 +316,3 @@ export default function Projects() {
     </section>
   );
 }
-
