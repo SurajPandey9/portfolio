@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { experience, education } from '@/data/portfolio-data';
 import Image from 'next/image';
-import { FiMapPin, FiBriefcase, FiCalendar, FiAward } from 'react-icons/fi';
+import { FiMapPin, FiBriefcase, FiCalendar, FiAward, FiTerminal } from 'react-icons/fi';
 
 export default function Experience() {
   const [ref, inView] = useInView({
@@ -17,7 +17,7 @@ export default function Experience() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
+        staggerChildren: 0.12,
       },
     },
   };
@@ -27,7 +27,7 @@ export default function Experience() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6 },
+      transition: { duration: 0.5 },
     },
   };
 
@@ -47,208 +47,172 @@ export default function Experience() {
       .join('');
 
   return (
-    <section id="experience" className="section bg-gray-50 dark:bg-gray-800 py-20">
+    <section id="experience" className="section bg-gray-50 dark:bg-gray-900 py-20">
       <div className="container mx-auto px-4">
         <motion.div
           ref={ref}
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
+          className="max-w-6xl mx-auto"
         >
           {/* Section Title */}
-          <motion.div variants={itemVariants} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-              Work <span className="gradient-text">Experience</span>
+          <motion.div variants={itemVariants} className="mb-12">
+            <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white">
+              Where I&apos;ve{' '}
+              <span className="text-gray-400 dark:text-gray-500 font-normal">worked</span>
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto rounded-full mb-8"></div>
-            <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              My professional journey, key responsibilities, and technical contributions
+            <p className="text-gray-600 dark:text-gray-400 mt-3 max-w-2xl">
+              My professional journey across PeopleSoft ERP development, enterprise support, and AI engineering
             </p>
           </motion.div>
 
-          {/* Timeline */}
-          <div className="max-w-5xl mx-auto relative">
-            {/* Vertical Line */}
-            <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-500 to-blue-500 transform md:-translate-x-1/2"></div>
+          {/* Experience Cards */}
+          <div className="space-y-6">
+            {experience.map((exp) => (
+              <motion.div
+                key={exp.id}
+                variants={itemVariants}
+                whileHover={{ y: -3 }}
+                className="relative bg-white dark:bg-gray-950/80 border border-gray-200 dark:border-gray-800 hover:border-cyan-500/50 rounded-xl p-6 md:p-7 shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden"
+              >
+                {/* Top Accent Line */}
+                <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-            {/* Experience Items */}
-            <div className="space-y-12">
-              {experience.map((exp, index) => (
-                <motion.div
-                  key={exp.id}
-                  variants={itemVariants}
-                  className={`relative flex flex-col md:flex-row items-start md:items-center ${
-                    index % 2 === 0 ? 'md:flex-row-reverse' : ''
-                  }`}
-                >
-                  {/* Timeline Dot */}
-                  <div className="absolute left-5 md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-cyan-500 rounded-full transform -translate-x-1/2 md:-translate-y-1/2 shadow-lg shadow-cyan-500/50 z-10">
-                    {exp.current && (
-                      <div className="absolute inset-0 bg-cyan-500 rounded-full animate-ping opacity-75"></div>
-                    )}
-                  </div>
-
-                  {/* Content Card */}
-                  <div
-                    className={`w-[calc(100%-3rem)] md:w-5/12 ml-12 md:ml-0 ${
-                      index % 2 === 0 ? 'md:pr-10' : 'md:pl-10'
-                    }`}
-                  >
-                    <motion.div
-                      whileHover={{ scale: 1.02 }}
-                      className="bg-white dark:bg-gray-900 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 border-l-4 border-cyan-500"
-                    >
-                      {/* Company Logo & Header */}
-                      <div className="flex items-start space-x-4 mb-4">
-                        <div className="relative w-14 h-14 rounded-lg overflow-hidden flex-shrink-0 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center">
-                          {exp.logo ? (
-                            <Image
-                              src={exp.logo}
-                              alt={exp.company}
-                              fill
-                              className="object-contain p-1"
-                            />
-                          ) : (
-                            <span className="text-lg font-bold gradient-text">
-                              {getInitials(exp.company)}
-                            </span>
-                          )}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
-                            {exp.position}
-                          </h3>
-                          <p className="text-cyan-500 font-semibold mb-2">{exp.company}</p>
-                          <div className="flex flex-wrap gap-3 text-sm text-gray-600 dark:text-gray-400">
-                            <div className="flex items-center space-x-1">
-                              <FiCalendar className="w-4 h-4 flex-shrink-0" />
-                              <span>
-                                {formatDate(exp.startDate)} - {formatDate(exp.endDate)}
-                              </span>
-                            </div>
-                            <div className="flex items-center space-x-1">
-                              <FiMapPin className="w-4 h-4 flex-shrink-0" />
-                              <span>{exp.location}</span>
-                            </div>
-                            <div className="flex items-center space-x-1">
-                              <FiBriefcase className="w-4 h-4 flex-shrink-0" />
-                              <span>{exp.type}</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Description */}
-                      <p className="text-gray-700 dark:text-gray-300 mb-4 text-sm leading-relaxed">
-                        {exp.description}
-                      </p>
-
-                      {/* Responsibilities */}
-                      <div className="mb-4">
-                        <h4 className="font-semibold text-gray-900 dark:text-white mb-2 text-sm">
-                          Key Responsibilities:
-                        </h4>
-                        <ul className="space-y-1.5">
-                          {exp.responsibilities.map((resp, idx) => (
-                            <li
-                              key={idx}
-                              className="flex items-start space-x-2 text-sm text-gray-600 dark:text-gray-400"
-                            >
-                              <span className="text-cyan-500 mt-0.5">▹</span>
-                              <span>{resp}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Technologies */}
-                      <div className="mb-4">
-                        <h4 className="font-semibold text-gray-900 dark:text-white mb-2 text-sm">
-                          Technologies:
-                        </h4>
-                        <div className="flex flex-wrap gap-2">
-                          {exp.technologies.map((tech) => (
-                            <span
-                              key={tech}
-                              className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full text-xs font-medium"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Achievements */}
-                      {exp.achievements && exp.achievements.length > 0 && (
-                        <div>
-                          <h4 className="font-semibold text-gray-900 dark:text-white mb-2 text-sm">
-                            Achievements:
-                          </h4>
-                          <ul className="space-y-1">
-                            {exp.achievements.map((achievement, idx) => (
-                              <li
-                                key={idx}
-                                className="flex items-start space-x-2 text-sm text-gray-600 dark:text-gray-400"
-                              >
-                                <span className="text-green-500">✓</span>
-                                <span>{achievement}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                {/* Card Header */}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+                  <div className="flex items-start space-x-4">
+                    <div className="relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700/70 flex items-center justify-center">
+                      {exp.logo ? (
+                        <Image
+                          src={exp.logo}
+                          alt={exp.company}
+                          fill
+                          className="object-contain p-1"
+                        />
+                      ) : (
+                        <span className="text-sm font-bold gradient-text">
+                          {getInitials(exp.company)}
+                        </span>
                       )}
-
-                      {/* Current Badge */}
-                      {exp.current && (
-                        <div className="mt-4">
-                          <span className="inline-block px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full text-xs font-semibold">
-                            Current Position
+                    </div>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <h3 className="text-lg md:text-xl font-semibold text-gray-900 dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors">
+                          {exp.position}
+                        </h3>
+                        {exp.current && (
+                          <span className="px-2.5 py-0.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 rounded-md text-xs font-mono">
+                            Current
                           </span>
-                        </div>
-                      )}
-                    </motion.div>
+                        )}
+                      </div>
+                      <p className="text-cyan-600 dark:text-cyan-400 font-medium text-sm mt-0.5">
+                        {exp.company}
+                      </p>
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono text-gray-500 dark:text-gray-400 mt-2">
+                        <span className="flex items-center space-x-1">
+                          <FiCalendar className="w-3.5 h-3.5" />
+                          <span>
+                            {formatDate(exp.startDate)} – {formatDate(exp.endDate)}
+                          </span>
+                        </span>
+                        <span className="flex items-center space-x-1">
+                          <FiMapPin className="w-3.5 h-3.5" />
+                          <span>{exp.location}</span>
+                        </span>
+                        <span className="flex items-center space-x-1">
+                          <FiBriefcase className="w-3.5 h-3.5" />
+                          <span>{exp.type}</span>
+                        </span>
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Spacer for alternating layout */}
-                  <div className="hidden md:block w-5/12"></div>
-                </motion.div>
-              ))}
-            </div>
+                  <div className="hidden sm:flex w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700/70 items-center justify-center flex-shrink-0 text-gray-500 dark:text-gray-400 group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors">
+                    <FiTerminal className="w-4 h-4" />
+                  </div>
+                </div>
+
+                {/* Description */}
+                <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+                  {exp.description}
+                </p>
+
+                {/* Responsibilities */}
+                <ul className="space-y-1.5 mb-5">
+                  {exp.responsibilities.map((resp, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start space-x-2 text-sm text-gray-600 dark:text-gray-400"
+                    >
+                      <span className="text-cyan-500 mt-0.5">▹</span>
+                      <span>{resp}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Tech Pills & Achievements */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-4 border-t border-gray-100 dark:border-gray-800/80">
+                  <div className="flex flex-wrap gap-2">
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700/70 text-gray-700 dark:text-gray-300 rounded-md text-xs font-medium"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {exp.achievements && exp.achievements.length > 0 && (
+                    <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 flex items-center space-x-1.5">
+                      <span>✓</span>
+                      <span>{exp.achievements[0]}</span>
+                    </span>
+                  )}
+                </div>
+              </motion.div>
+            ))}
           </div>
 
           {/* Education Subsection */}
-          <motion.div variants={itemVariants} className="mt-24 max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <h3 className="text-3xl md:text-4xl font-bold mb-3 text-gray-900 dark:text-white">
-                <span className="gradient-text">Education</span>
+          <motion.div variants={itemVariants} className="mt-20">
+            <div className="mb-8">
+              <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+                Academic{' '}
+                <span className="text-gray-400 dark:text-gray-500 font-normal">background</span>
               </h3>
-              <div className="w-16 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto rounded-full"></div>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid md:grid-cols-2 gap-6">
               {education.map((edu) => (
                 <motion.div
                   key={edu.id}
-                  whileHover={{ y: -5 }}
-                  className="bg-white dark:bg-gray-900 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 border-t-4 border-cyan-500"
+                  whileHover={{ y: -4 }}
+                  className="relative bg-white dark:bg-gray-950/80 border border-gray-200 dark:border-gray-800 hover:border-cyan-500/50 rounded-xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden"
                 >
-                  <div className="flex items-start justify-between gap-4 mb-3">
+                  <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                  <div className="flex items-start justify-between gap-4 mb-2">
                     <div>
-                      <h4 className="text-lg font-bold text-gray-900 dark:text-white">
+                      <h4 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors">
                         {edu.degree}
                       </h4>
-                      <p className="text-cyan-500 font-semibold text-sm">{edu.institution}</p>
+                      <p className="text-cyan-600 dark:text-cyan-400 font-medium text-sm mt-0.5">
+                        {edu.institution}
+                      </p>
                     </div>
-                    <span className="px-3 py-1 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 rounded-full text-xs font-bold whitespace-nowrap">
+                    <span className="px-2.5 py-1 bg-cyan-500/10 border border-cyan-500/30 text-cyan-600 dark:text-cyan-400 rounded-md text-xs font-mono whitespace-nowrap">
                       {edu.score}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-4 text-xs text-gray-500 dark:text-gray-400 mb-3">
+                  <div className="flex flex-wrap gap-4 text-xs font-mono text-gray-500 dark:text-gray-400 mb-3 mt-2">
                     <span className="flex items-center space-x-1">
                       <FiCalendar className="w-3.5 h-3.5" />
                       <span>
-                        {formatDate(edu.startDate)} - {formatDate(edu.endDate)}
+                        {formatDate(edu.startDate)} – {formatDate(edu.endDate)}
                       </span>
                     </span>
                     <span className="flex items-center space-x-1">
@@ -257,12 +221,12 @@ export default function Experience() {
                     </span>
                   </div>
 
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
                     {edu.description}
                   </p>
 
                   {edu.achievements.length > 0 && (
-                    <div className="flex items-center space-x-2 text-xs text-green-600 dark:text-green-400 font-medium">
+                    <div className="flex items-center space-x-2 text-xs font-mono text-emerald-600 dark:text-emerald-400 pt-3 border-t border-gray-100 dark:border-gray-800/80">
                       <FiAward className="w-4 h-4 flex-shrink-0" />
                       <span>{edu.achievements[0]}</span>
                     </div>

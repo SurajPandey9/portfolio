@@ -17,6 +17,7 @@ export interface SkillCategory {
 export interface ProjectItem {
   id: number;
   title: string;
+  subtitle?: string;
   description: string;
   longDescription: string;
   image?: string;
@@ -133,10 +134,12 @@ export const projects: ProjectItem[] = [
   {
     id: 1,
     title: "Campus ERP Fluid Pages & Logic Customization",
+    subtitle: "fluid pages → delivered logic customization",
     description:
       "Customized delivered PeopleSoft functionality and built user-facing Fluid Pages for SRMU, SRMCEM, and TIET.",
     longDescription:
       "Delivered PeopleSoft ERP enhancements at SRDT Pvt. Ltd. for educational institutions including SRMU, SRMCEM, and Thapar Institute of Engineering & Technology (TIET). Created and modified Fluid Pages to improve user-facing workflows, customized delivered PeopleSoft logic, and wrote/debugged PeopleCode to meet institution-specific business requirements.",
+    image: "/images/projects/campus-erp-fluid.svg",
     technologies: [
       "PeopleSoft",
       "PeopleCode",
@@ -152,10 +155,12 @@ export const projects: ProjectItem[] = [
   {
     id: 2,
     title: "Application Engine Batch Processes & SQL Tuning",
+    subtitle: "application engine → sql query optimization",
     description:
       "Developed Application Engine (AE) processes and optimized SQL queries for high-efficiency ERP operations.",
     longDescription:
       "Built and enhanced PeopleSoft Application Engine (AE) batch processes supporting core institutional ERP operations across SRMU, SRMCEM, and TIET. Analyzed complex SQL queries, resolved performance bottlenecks, and troubleshot production ERP issues to keep campus operations reliable.",
+    image: "/images/projects/ae-batch-sql.svg",
     technologies: [
       "PeopleSoft",
       "Application Engine (AE)",
@@ -171,10 +176,12 @@ export const projects: ProjectItem[] = [
   {
     id: 3,
     title: "Underwater Domain Awareness",
+    subtitle: "audio pipeline → anomaly detection & classification",
     description:
       "AI model to detect anomalies in audio files and classify them into distinct categories.",
     longDescription:
       "Internship project focused on building an end-to-end audio anomaly detection and classification system. Implemented data preprocessing, automated data pipelines, audio feature extraction with Librosa, and deep learning model training with PyTorch and Scikit-Learn.",
+    image: "/images/projects/underwater-awareness.svg",
     technologies: [
       "Python",
       "PyTorch",
@@ -191,6 +198,7 @@ export const projects: ProjectItem[] = [
   {
     id: 4,
     title: "Personal Finance Tracker",
+    subtitle: "django + fastapi → real-time expense reports",
     description:
       "Web application to track daily expenditures and income with real-time report generation using Django and FastAPI.",
     longDescription:
