@@ -10,7 +10,7 @@ import emailjs from '@emailjs/browser';
 export default function Contact() {
   const [ref, inView] = useInView({
     triggerOnce: true,
-    threshold: 0.1,
+    threshold: 0.01,
   });
 
   const [formData, setFormData] = useState({
@@ -141,12 +141,12 @@ export default function Contact() {
                   whileHover={{ x: 10 }}
                   className="flex items-center space-x-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                 >
-                  <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center">
+                  <div className="w-12 h-12 flex-shrink-0 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center">
                     <FiMail className="w-6 h-6 text-white" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-sm text-gray-500 dark:text-gray-400">Email</div>
-                    <div className="font-semibold text-gray-900 dark:text-white">{personalInfo.email}</div>
+                    <div className="font-semibold text-gray-900 dark:text-white break-all text-sm sm:text-base">{personalInfo.email}</div>
                   </div>
                 </motion.a>
 

@@ -9,7 +9,7 @@ import { FiMapPin, FiMail, FiPhone, FiDownload } from 'react-icons/fi';
 export default function About() {
   const [ref, inView] = useInView({
     triggerOnce: true,
-    threshold: 0.1,
+    threshold: 0.01,
   });
 
   const containerVariants = {
@@ -131,18 +131,18 @@ export default function About() {
               </motion.a>
 
               {/* Quick Stats */}
-              <div className="grid grid-cols-3 gap-4 pt-6">
-                <div className="text-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                  <div className="text-2xl font-bold gradient-text">3+</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">ERP Institutions</div>
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-4 sm:pt-6">
+                <div className="text-center p-3 sm:p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                  <div className="text-xl sm:text-2xl font-bold gradient-text">3+</div>
+                  <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">ERP Institutions</div>
                 </div>
-                <div className="text-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                  <div className="text-2xl font-bold gradient-text">20+</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Tech & AI Skills</div>
+                <div className="text-center p-3 sm:p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                  <div className="text-xl sm:text-2xl font-bold gradient-text">20+</div>
+                  <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Tech & AI Skills</div>
                 </div>
-                <div className="text-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                  <div className="text-2xl font-bold gradient-text">7.8</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">B.Tech CGPA</div>
+                <div className="text-center p-3 sm:p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                  <div className="text-xl sm:text-2xl font-bold gradient-text">7.8</div>
+                  <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">B.Tech CGPA</div>
                 </div>
               </div>
             </motion.div>

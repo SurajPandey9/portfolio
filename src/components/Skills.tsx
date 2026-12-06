@@ -98,7 +98,7 @@ const getCategoryAccent = (category: string) => {
 export default function Skills() {
   const [ref, inView] = useInView({
     triggerOnce: true,
-    threshold: 0.1,
+    threshold: 0.01,
   });
 
   const containerVariants = {
@@ -169,7 +169,7 @@ export default function Skills() {
                   </div>
 
                   {/* Icon Tiles Grid */}
-                  <div className="flex flex-wrap gap-5 md:gap-6">
+                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 sm:gap-5">
                     {category.items.map((skill) => {
                       const visual = getSkillVisual(skill.name);
 
@@ -178,10 +178,10 @@ export default function Skills() {
                           key={skill.name}
                           whileHover={{ y: -4, scale: 1.04 }}
                           transition={{ type: 'spring', stiffness: 350, damping: 20 }}
-                          className="group flex flex-col items-center w-20 md:w-22"
+                          className="group flex flex-col items-center"
                           title={skill.name}
                         >
-                          <div className="w-16 h-16 rounded-xl bg-white dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700/80 group-hover:border-cyan-500/60 shadow-sm group-hover:shadow-md group-hover:shadow-cyan-500/10 flex items-center justify-center transition-all duration-200 mb-2.5">
+                          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700/80 group-hover:border-cyan-500/60 shadow-sm group-hover:shadow-md group-hover:shadow-cyan-500/10 flex items-center justify-center transition-all duration-200 mb-2">
                             {visual.icon ? (
                               visual.icon
                             ) : (

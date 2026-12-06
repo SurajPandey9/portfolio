@@ -9,7 +9,7 @@ import { FiMapPin, FiBriefcase, FiCalendar, FiAward, FiTerminal } from 'react-ic
 export default function Experience() {
   const [ref, inView] = useInView({
     triggerOnce: true,
-    threshold: 0.05,
+    threshold: 0.01,
   });
 
   const containerVariants = {
@@ -74,7 +74,7 @@ export default function Experience() {
                 key={exp.id}
                 variants={itemVariants}
                 whileHover={{ y: -3 }}
-                className="relative bg-white dark:bg-gray-950/80 border border-gray-200 dark:border-gray-800 hover:border-cyan-500/50 rounded-xl p-6 md:p-7 shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden"
+                className="relative bg-white dark:bg-gray-950/80 border border-gray-200 dark:border-gray-800 hover:border-cyan-500/50 rounded-xl p-4 sm:p-6 md:p-7 shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden"
               >
                 {/* Top Accent Line */}
                 <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

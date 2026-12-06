@@ -98,7 +98,7 @@ export default function Hero3D() {
   };
 
   return (
-    <section id="home" className="relative h-screen w-full overflow-hidden bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900">
+    <section id="home" className="relative min-h-[100dvh] h-[100dvh] w-full overflow-hidden bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900">
       {/* 3D Background */}
       <div className="absolute inset-0 z-0">
         <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
@@ -109,7 +109,7 @@ export default function Hero3D() {
       </div>
 
       {/* Content Overlay */}
-      <div className="relative z-10 h-full flex items-center justify-center">
+      <div className="relative z-10 h-full flex items-center justify-center pt-16 pb-12">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             {/* Animated Text Content */}
@@ -119,7 +119,7 @@ export default function Hero3D() {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               <motion.h1
-                className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 text-white"
+                className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-4 sm:mb-6 text-white leading-tight"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
@@ -128,7 +128,7 @@ export default function Hero3D() {
               </motion.h1>
 
               <motion.h2
-                className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-4 gradient-text"
+                className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-semibold mb-3 sm:mb-4 gradient-text px-2"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
@@ -137,7 +137,7 @@ export default function Hero3D() {
               </motion.h2>
 
               <motion.p
-                className="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto"
+                className="text-sm sm:text-lg md:text-xl text-gray-300 mb-6 sm:mb-8 max-w-2xl mx-auto px-2"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.8 }}
@@ -147,7 +147,7 @@ export default function Hero3D() {
 
               {/* Social Links */}
               <motion.div
-                className="flex items-center justify-center space-x-6 mb-12"
+                className="flex items-center justify-center space-x-5 sm:space-x-6 mb-8 sm:mb-12"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 1 }}
